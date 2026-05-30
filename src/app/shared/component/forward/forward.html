@@ -1,0 +1,46 @@
+<div class="forward-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    Forward Message
+  </div>
+
+  <!-- PREVIEW MESSAGE -->
+  <div class="preview" *ngIf="message">
+    <small>Đang chuyển tiếp:</small>
+    <div class="preview-box">
+      {{ message.message }}
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading" *ngIf="isLoading">
+    Loading users...
+  </div>
+
+  <!-- USER LIST (Bọc thẻ này để tạo thanh cuộn) -->
+  <div class="user-list">
+    <div class="user-item" *ngFor="let user of users">
+
+      <!-- AVATAR -->
+      <div class="avatar">
+        {{ user.name?.charAt(0)?.toUpperCase() }}
+      </div>
+
+      <!-- INFO -->
+      <div class="info">
+        <div class="name">{{ user.name }}</div>
+        <div class="email">{{ user.email }}</div>
+      </div>
+
+      <!-- SEND BUTTON -->
+      <button class="btn-forward"
+              [disabled]="isSending"
+              (click)="sendForward(user)">
+        {{ isSending ? 'Sending...' : 'Send' }}
+      </button>
+
+    </div>
+  </div>
+
+</div>

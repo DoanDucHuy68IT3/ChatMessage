@@ -1,0 +1,122 @@
+<div class="ex-sidebar">
+
+  <!-- HEADER -->
+  <div class="ex-header">
+
+    <button
+      class="fab-btn"
+      (click)="createGroup()"
+      title="Create Group"
+    >
+      <i class="fa fa-plus">+</i>
+    </button>
+
+  </div>
+
+  <!-- LIST -->
+  <div class="ex-user-list">
+
+    <!-- GROUP -->
+    <div
+      class="ex-user-card"
+      *ngFor="let c of conversations"
+      (click)="openGroup(c)"
+    >
+
+      <div class="ex-avatar">
+        {{ c.title?.charAt(0)?.toUpperCase() || 'G' }}
+      </div>
+
+      <div class="ex-info">
+
+        <p class="ex-name">
+          {{ c.title || ('Group #' + c.id) }}
+        </p>
+
+        <p class="ex-email">
+          conversation_id : {{ c.id }}
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- USER -->
+    <div
+      class="ex-user-card"
+      *ngFor="let u of users"
+      (click)="openChat(u)"
+    >
+
+      <div class="ex-avatar">
+        {{ u.name?.charAt(0)?.toUpperCase() || '?' }}
+      </div>
+
+      <div class="ex-info">
+
+        <p class="ex-name">
+          {{ u.name }}
+        </p>
+
+        <p class="ex-email">
+          {{ u.email }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="ex-overlay" *ngIf="showCreateGroup">
+
+  <div class="gr-modal">
+
+    <h3>Create Group</h3>
+
+    <div class="gr-list">
+
+      <div class="gr-item" *ngFor="let u of users">
+
+        <div class="gr-left">
+
+          <div class="gr-avatar">
+            {{ u.name?.charAt(0)?.toUpperCase() }}
+          </div>
+
+          <span class="gr-name">
+            {{ u.name }}
+          </span>
+
+        </div>
+
+        <button
+          class="gr-btn"
+          (click)="toggleUser(u.id)"
+          [class.active]="selectedUsers.includes(u.id)"
+        >
+          {{ selectedUsers.includes(u.id) ? 'Added' : 'Add' }}
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="gr-actions">
+
+      <button (click)="confirmCreateGroup()">
+        Create
+      </button>
+
+      <button (click)="closeCreateGroup()">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

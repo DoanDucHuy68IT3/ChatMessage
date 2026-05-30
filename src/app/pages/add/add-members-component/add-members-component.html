@@ -1,0 +1,45 @@
+<div class="group-container">
+
+  <h2>Create Group Chat</h2>
+
+  <div class="members-list">
+
+    <div class="member-item" *ngFor="let user of listGroups">
+
+      <!-- LEFT -->
+      <div class="member-left">
+
+        <div class="avatar">
+          {{ user?.name?.charAt(0)?.toUpperCase() || '?' }}
+        </div>
+
+        <div class="member-info">
+          <div class="name">{{ user?.name }}</div>
+          <div class="email">{{ user?.email }}</div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT BUTTON -->
+      <button
+        class="add-btn"
+        [class.active]="selectedUsers.includes(user.id)"
+        (click)="toggleUser(user.id)"
+      >
+        {{ selectedUsers.includes(user.id) ? 'Added' : 'Add' }}
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- CREATE BUTTON -->
+  <button
+    class="create-btn"
+    
+    [disabled]="selectedUsers.length === 0"
+  >
+    Create Group
+  </button>
+
+</div>

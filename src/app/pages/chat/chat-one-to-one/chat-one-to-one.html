@@ -1,0 +1,68 @@
+<div class="chat-wrapper" *ngIf="request">
+  <div class="chat-container">
+    
+    <!-- HEADER -->
+    <header class="chat-header">
+      <div class="user-info">
+        <div class="avatar-mock">{{ request.name_receiver?.charAt(0) }}</div>
+        <div>
+          <strong>{{ request.name_receiver }}</strong>
+          <div class="status">Đang hoạt động</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAT BODY -->
+    <main class="chat-body" #scrollMe>
+      <div *ngFor="let msg of messages" 
+           class="message-row" 
+           [ngClass]="{ 'me': msg.senderId === request.id_user }">
+        
+        <div class="bubble-group">
+          <!-- BUBBLE CHAT -->
+          <div class="bubble">
+            {{ msg.message }}
+          </div>
+         <button
+  class="message-action-btn"
+  (click)="toggleActions(msg)">
+  ⋮
+</button>
+<app-message-actions
+  *ngIf="showActionsFor === msg"
+  (reply)="replyMessage(msg)"
+  (pin)="pinMessage(msg)"
+  (delete)="deleteMessage(msg)">
+</app-message-actions>
+
+          <!-- NÚT FORWARD CÓ CHỮ -->
+          <button class="forward-btn" (click)="openForward(msg)">
+            <i class="fa fa-share"></i>
+            <span>Forward</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="chat-footer">
+      <input #input class="chat-input" placeholder="Soạn tin nhắn..." (keydown.enter)="send(input, $event)" />
+      <button (click)="send(input)" class="send-btn">Send
+        <i class="fa fa-paper-plane"></i>
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- OVERLAY FORWARD -->
+  <div class="forward-overlay" *ngIf="showForward">
+    <app-forward 
+      [currentUserId]="request?.id_user" 
+      [chattingUserId]="request?.id_receiver" 
+      [message]="selectedMessage" 
+      (onForward)="onForwardConfirm($event)">
+    </app-forward>
+    <button class="close-btn" (click)="closeForward()">×</button>
+  </div>
+</div>

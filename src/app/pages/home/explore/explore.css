@@ -1,0 +1,251 @@
+/* =========================
+   SIDEBAR
+========================= */
+.ex-sidebar {
+  width: 260px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #fff;
+  border-right: 1px solid #eaeaea;
+}
+
+/* =========================
+   HEADER + FAB
+========================= */
+.ex-header {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+/* FAB BUTTON (FINAL CLEAN) */
+.fab-btn {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 10px;
+
+  border: none;
+  background: #1877f2;
+  color: #fff;
+
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 14px rgba(24,119,242,0.25);
+
+  transition: all 0.2s ease;
+}
+
+.fab-btn:hover {
+  background: #166fe5;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(24,119,242,0.35);
+}
+
+.fab-btn:active {
+  transform: scale(0.92);
+}
+
+/* =========================
+   USER LIST
+========================= */
+.ex-user-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.ex-user-card {
+  display: flex;
+  align-items: center;
+
+  padding: 10px 12px;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.ex-user-card:hover {
+  background: #f6f6f6;
+}
+
+.ex-avatar {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+  background: #e5e7eb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+
+  margin-right: 10px;
+}
+
+.ex-info {
+  overflow: hidden;
+}
+
+.ex-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ex-email {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+}
+
+/* =========================
+   MODAL
+========================= */
+.ex-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.45);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+}
+
+.gr-modal {
+  width: 400px;
+  background: #fff;
+
+  border-radius: 12px;
+  padding: 16px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.gr-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+/* ITEM */
+.gr-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.gr-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gr-avatar {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+  background: #3b82f6;
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+}
+
+/* =========================
+   ADD BUTTON (MODERN)
+========================= */
+.gr-btn {
+  padding: 6px 14px;
+
+  border-radius: 999px;
+  border: 1px solid #dcdcdc;
+
+  background: #fff;
+  color: #2563eb;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+
+  min-width: 70px;
+}
+
+.gr-btn:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.gr-btn.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.gr-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gr-actions button {
+  flex: 1;
+
+  padding: 10px;
+
+  border-radius: 10px;
+  border: none;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.gr-actions button:first-child {
+  background: #22c55e;
+  color: #fff;
+}
+
+.gr-actions button:first-child:hover {
+  opacity: 0.9;
+}
+
+.gr-actions button:last-child {
+  background: #f3f4f6;
+  color: #111;
+}
+
+.gr-actions button:last-child:hover {
+  background: #e5e7eb;
+}

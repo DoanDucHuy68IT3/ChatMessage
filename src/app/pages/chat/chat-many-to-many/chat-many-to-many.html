@@ -1,0 +1,121 @@
+<div class="chat-container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="sidebar-header">
+
+      <h3>
+        {{ conversation?.title || 'Conversation' }}
+      </h3>
+
+      <span>
+        {{ members.length }} members
+      </span>
+
+    </div>
+
+    <div class="member-list">
+
+      <div
+        class="member"
+        *ngFor="let m of members"
+      >
+
+        <div class="avatar">
+          {{ m?.name?.charAt(0) || '?' }}
+        </div>
+
+        <div class="member-info">
+
+          <div class="member-name">
+            {{ m?.name || ('User ' + m?.id) }}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CHAT PANEL -->
+  <div class="chat-panel">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+
+      <div class="header-left">
+
+        <div class="group-avatar">
+          {{ conversation?.title?.charAt(0) || 'G' }}
+        </div>
+
+        <div>
+
+          <h2>
+            {{ conversation?.title || 'Group Chat' }}
+          </h2>
+
+          <p>
+            {{ members.length }} participants
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="messages">
+
+      <div
+        class="message-wrapper"
+        *ngFor="let msg of messages"
+        [ngClass]="{
+          me: msg.senderId === currentUserId
+        }"
+      >
+
+        <div class="message-bubble">
+
+          <!-- sender -->
+          <div
+            class="sender"
+            *ngIf="msg.senderId !== currentUserId"
+          >
+            {{ getSenderName(msg.senderId) }}
+          </div>
+
+          <!-- message -->
+          <div class="message-text">
+            {{ msg.message }}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- INPUT -->
+    <div class="chat-input">
+
+      <input
+        type="text"
+        [(ngModel)]="messageText"
+        placeholder="Type your message..."
+        (keyup.enter)="sendMessage()"
+      />
+
+      <button (click)="sendMessage()">
+        Send
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

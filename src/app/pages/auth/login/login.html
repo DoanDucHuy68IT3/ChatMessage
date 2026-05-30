@@ -1,0 +1,41 @@
+<div class="login-container">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="conductLogin()">
+
+    <!-- Email -->
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="Enter email" />
+
+      <small class="error" 
+        *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+        Email không hợp lệ
+      </small>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" formControlName="password" placeholder="Enter password" />
+
+      <small class="error"
+        *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+
+        <span *ngIf="loginForm.get('password')?.errors?.['required']">
+          Password không được để trống
+        </span>
+
+        <span *ngIf="loginForm.get('password')?.errors?.['minlength']">
+          Password tối thiểu 3 ký tự
+        </span>
+
+      </small>
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid">
+      Login
+    </button>
+
+  </form>
+</div>

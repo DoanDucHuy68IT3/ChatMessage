@@ -1,0 +1,56 @@
+.actions-menu {
+  position: absolute;
+
+  top: 45px;
+  right: 0;
+
+  width: 160px;
+
+  background: #fff;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.15);
+
+  padding: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  z-index: 1000;
+
+  animation: fadeIn 0.15s ease;
+}
+
+.actions-menu button {
+  border: none;
+  background: transparent;
+
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.actions-menu button:hover {
+  background: #f3f4f6;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
